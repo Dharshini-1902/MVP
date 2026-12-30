@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Zombie Rush: Last Seven — Real 3D Edition</title>
+</head>
+<body>
+  <div id="codered-bar">⚠ CODE RED EXTRACTION — HELICOPTER DEPARTING! REACH THE HELIPAD (SE) NOW! ⚠</div>
+  <div id="vignette"></div>
+  <div id="listen-overlay"></div>
+
+  <!-- Top-Left Tactical HUD -->
+  <div id="hud">
+    <div class="hud-top">
+      <span class="timer" id="hud-time">⏱ 05:00</span>
+      <span class="badge safe" id="hud-stealth">EXPOSED</span>
+    </div>
+    <div class="bar"><div id="bar-time" style="width:100%"></div></div>
+    <div class="stats-row">
+      <div class="stat-pill">👥 <span id="hud-team">1</span>/7</div>
+      <div class="stat-pill">🔫 <span id="hud-ammo">5</span></div>
+      <div class="stat-pill">🍾 <span id="hud-bottles">4</span></div>
+      <div class="stat-pill">💀 <span id="hud-kills">0</span></div>
+    </div>
+    <div class="meters">
+      <div>STAMINA <div class="bar sm"><div id="bar-stam" style="width:100%"></div></div></div>
+      <div>SMELL <div class="bar sm"><div id="bar-smell" style="width:0%"></div></div></div>
+      <div>VOICE <div class="bar sm"><div id="bar-mic" style="width:0%"></div></div></div>
+    </div>
+    <div class="mission" id="hud-mission"></div>
+    <div class="model-chip" id="model-chip">Models: Loading...</div>
+  </div>
+
+  <!-- Top-Right Radar & Tools -->
+  <div id="right-panel">
+    <div id="map-wrap">
+      <canvas id="map" width="180" height="180"></canvas>
+      <div class="map-legend">
+        <span style="color:#3ef28a">● Lost</span>
+        <span style="color:#ffbc38">● Team</span>
+        <span style="color:#ff3e4d">● Z</span>
+        <span style="color:#38e8ff">◆ Cure</span>
+        <span style="color:#fff">H</span>
+      </div>
+    </div>
+    <div class="util-btns">
+      <button class="mini-btn" id="btn-listen">👁 Listen (Tab)</button>
+      <button class="mini-btn" id="btn-mic">🎤 Mic: OFF</button>
+      <button class="mini-btn" id="btn-cam">🎥 Follow (V)</button>
+      <button class="mini-btn" id="btn-mute">🔊 Sound</button>
+      <button class="mini-btn" id="btn-pause">⏸ Pause (P)</button>
+    </div>
+  </div>
+
+  <!-- Bottom-Center Banner -->
+  <div id="banner"></div>
+
+  <!-- Bottom-Left On-Screen Arrow Pad -->
+  <div id="dpad" aria-label="Arrow Controls">
+    <div></div>
+    <button class="arrow-btn" id="arr-up" data-dir="up" title="Up (ArrowUp / W)">▲</button>
+    <div></div>
+    <button class="arrow-btn" id="arr-left" data-dir="left" title="Left (ArrowLeft / A)">◄</button>
+    <div class="arrow-center">MOVE</div>
+    <button class="arrow-btn" id="arr-right" data-dir="right" title="Right (ArrowRight / D)">►</button>
+    <div></div>
+    <button class="arrow-btn" id="arr-down" data-dir="down" title="Down (ArrowDown / S)">▼</button>
+    <div></div>
+  </div>
+
+  <!-- Bottom-Right Action Pad -->
+  <div id="actions">
+    <button class="act-btn" id="act-run">RUN<span class="key">SHIFT</span></button>
+    <button class="act-btn" id="act-sneak">SNEAK<span class="key">Q</span></button>
+    <button class="act-btn fire" id="act-fire">FIRE<span class="key">SPACE</span></button>
+    <button class="act-btn bottle" id="act-bottle">BOTTLE<span class="key">F</span></button>
+    <button class="act-btn rescue" id="act-rescue">ACTION<span class="key">E</span></button>
+    <button class="act-btn" id="act-wait">FOLLOW<span class="key">C</span></button>
+  </div>
+
+  <!-- Menu / Pause / End Screen -->
+  <div id="msg">
+    <div class="card" id="msg-card">
+      <div class="eyebrow">MVP Rush Week 4 • Vite + Three.js + Mixamo</div>
+      <h1>ZOMBIE RUSH: LAST SEVEN</h1>
+      <div class="subtitle">
+        Rescue <b>6 survivors</b>, hack the <b>Palace Override Terminal</b> to drop the laser shield,<br />
+        steal the <b>Antidote</b>, survive <b>CODE RED</b>, and escape via the <b>Helipad Cutscene</b>!
+      </div>
+      <div class="twists">
+        <div class="twist"><b>👂 Hyper-Hearing</b>Footsteps, shots &amp; bottles send 3D sound ripples.</div>
+        <div class="twist"><b>👃 5m Smell Zone</b>Even silent &amp; hidden, within 5m they smell you!</div>
+        <div class="twist"><b>📢 Scream Alert</b>Real zombie scream triggers the horde wave!</div>
+        <div class="twist"><b>👁 Listen + 🎤 Mic</b>Press <b>Tab</b> for smell vision; enable Mic IRL!</div>
+      </div>
+      <div class="controls-grid">
+        <span><b>↑ ↓ ← → / WASD</b> Move</span>
+        <span><b>Shift</b> Run</span>
+        <span><b>Q</b> Sneak</span>
+        <span><b>Tab</b> Listen Vision</span>
+        <span><b>Click / Space</b> Shoot</span>
+        <span><b>F</b> Bottle</span>
+        <span><b>E</b> Rescue / Hack</span>
+        <span><b>C</b> Wait/Follow</span>
+        <span><b>V</b> Cam</span>
+        <span><b>P</b> Pause</span>
+      </div>
+      <div id="menu-board"></div>
+      <button class="start-btn" id="go" disabled>⏳ Loading 3D Engine &amp; Models...</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
